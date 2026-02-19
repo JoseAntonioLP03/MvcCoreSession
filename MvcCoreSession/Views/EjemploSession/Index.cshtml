@@ -1,0 +1,92 @@
+﻿@model List<Mascota>
+@using MvcCoreSession.Extensions
+@using MvcCoreSession.Helpers
+@using MvcCoreSession.Models
+
+<h1>Ejemplos Session</h1>
+
+<h2 style="color:blue">
+    Nombre Session : @Context.Session.GetString("nombre")
+</h2>
+<h2 style="color:red">
+    Hora Session : @Context.Session.GetString("hora")
+</h2>
+
+@{
+    Mascota dragon = Context.Session.GetObject<Mascota>("MASCOTAGENERIC");
+    string data = Context.Session.GetString("MASCOTA_JSON");
+    Mascota mascota = null;
+
+    if (Context.Session.GetString("MASCOTAJSON") != null)
+    {
+        mascota = (Mascota)HelperJsonSession.DeserializeObject<Mascota>(data);
+    }
+    
+}
+
+
+@if (mascota != null)
+    {
+    <div>
+        <h3 style="color:green">Mascota:</h3>
+        <p>Nombre: @mascota.Nombre</p>
+        <p>Raza: @mascota.Raza</p>
+        <p>Edad: @mascota.Edad años</p>
+    </div>
+    }
+@if (dragon != null)
+    {
+        <div>
+            <h3 style="color:darkorange">Mascota:</h3>
+        <p>Nombre: @dragon.Nombre</p>
+        <p>Raza: @dragon.Raza</p>
+        <p>Edad: @dragon.Edad años</p>
+        </div>
+        }
+
+@if (Model != null)
+{
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Raza
+                </th>
+                <th>
+                    Edad
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Raza)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Edad)
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+<ul class="list-group">       
+    <li class="list-group-item">
+        <a asp-controller="EjemploSession"
+           asp-action="SessionSimple">
+            Session Simple
+        </a>
+    </li>
+</ul>
